@@ -12,34 +12,38 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
 import com.example.twodo.R
-import com.example.twodo.ui.navigation.Rutas
+import com.example.twodo.ui.navigation.Inicio
+import com.example.twodo.ui.navigation.ListaCompra
+import com.example.twodo.ui.navigation.Muestrario
 import com.example.twodo.ui.theme.TwoDoTheme
 
 @Composable
 fun BarraInferior(
-    rutaActual: String?,
-    onNavegar: (String) -> Unit,
+    destino: NavDestination?,
+    onNavegar: (Any) -> Unit,
     modifier: Modifier = Modifier
-){
+) {
     NavigationBar(modifier = modifier) {
         NavigationBarItem(
-            selected = rutaActual == Rutas.INICIO,
-            onClick = {onNavegar(Rutas.INICIO)},
+            selected = destino?.hasRoute<Inicio>() == true,
+            onClick = { onNavegar(Inicio) },
             icon = { Icon(Icons.Default.Home, contentDescription = null) },
             label = { Text(stringResource(R.string.nav_inicio)) }
         )
         NavigationBarItem(
-            selected = rutaActual == Rutas.LISTA_COMPRA,
-            onClick = {onNavegar(Rutas.LISTA_COMPRA)},
+            selected = destino?.hasRoute<ListaCompra>() == true,
+            onClick = { onNavegar(ListaCompra) },
             icon = { Icon(Icons.Default.ShoppingCart, contentDescription = null) },
             label = { Text(stringResource(R.string.nav_compra)) }
         )
         NavigationBarItem(
-            selected = rutaActual == Rutas.MUESTRARIO,
-            onClick = {onNavegar(Rutas.MUESTRARIO)},
-            icon = {Icon(Icons.Default.Star, contentDescription = null) },
-            label = {Text(stringResource(R.string.nav_muestrario))}
+            selected = destino?.hasRoute<Muestrario>() == true,
+            onClick = { onNavegar(Muestrario) },
+            icon = { Icon(Icons.Default.Star, contentDescription = null) },
+            label = { Text(stringResource(R.string.nav_muestrario)) }
 
         )
     }
@@ -49,6 +53,6 @@ fun BarraInferior(
 @Composable
 fun BarraInferiorPreview() {
     TwoDoTheme {
-        BarraInferior(rutaActual = Rutas.INICIO, onNavegar = { })
+        BarraInferior(destino = null, onNavegar = { })
     }
 }

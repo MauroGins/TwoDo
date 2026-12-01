@@ -3,30 +3,35 @@ package com.example.twodo.ui.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
+import androidx.navigation.toRoute
 import com.example.twodo.ui.pages.PaginaDetalleProducto
 import com.example.twodo.ui.pages.PaginaFormularioProducto
 import com.example.twodo.ui.pages.PaginaInicio
 import com.example.twodo.ui.pages.PaginaListaCompra
 import com.example.twodo.ui.pages.PaginaMuestrario
+import kotlinx.serialization.Serializable
 
-//Nombres de rutas
+//Rutas
 
-object Rutas {
-    const val LISTA_COMPRA = "lista_compra"
-    const val DETALLE_PRODUCTO = "detalle_producto/{idProducto}"
-    const val FORMULARIO_PRODUCTO = "formulario_producto"
-    const val INICIO = "inicio"
-    const val MUESTRARIO = "muestrario"
-    const val EDITAR_PRODUCTO = "editar_producto/{idProducto}"
+@Serializable
+object Inicio
 
-    fun editarProducto(id: Int) = "editar_producto/$id"
+@Serializable
+object ListaCompra
 
-    fun detalleProducto(id: Int) = "detalle_producto/$id"
-}
+@Serializable
+data class DetalleProducto(val idProducto: Int)
+
+@Serializable
+object FormularioProducto
+
+@Serializable
+data class EditarProducto(val idProducto: Int)
+
+@Serializable
+object Muestrario
 
 //Mapeo de navegacion
 
@@ -37,52 +42,51 @@ fun TwoDoNavGraph(
 ) {
     NavHost(
         navController = navController,
-        startDestination = Rutas.INICIO,
+        startDestination = Inicio,
         modifier = modifier
     ) {
         //Destino 0
-        composable(Rutas.INICIO) {
+        composable<Inicio> {
             PaginaInicio()
         }
         //Destino 1 la lista
-        composable(Rutas.LISTA_COMPRA) {
+        composable<ListaCompra> {
             PaginaListaCompra(
                 onProductoPulsado = { id ->
-                    navController.navigate(Rutas.detalleProducto(id))
+                    navController.navigate(DetalleProducto(id))
+                },
+                onEditarProducto = { id ->
+                    navController.navigate(EditarProducto(id))
                 }
             )
         }
         //Destino 2 el detalle
-        composable(
-            route = Rutas.DETALLE_PRODUCTO,
-            arguments = listOf(
-                navArgument("idProducto") {
-                    type = NavType.IntType
-                })
-        ) { entrada ->
-            val id = entrada.arguments?.getInt("idProducto") ?: 0
-            PaginaDetalleProducto(idProducto = id, onEditar = {navController.navigate(Rutas.editarProducto(id))})
+        composable<DetalleProducto> { entrada ->
+            val ruta = entrada.toRoute<DetalleProducto>()
+            PaginaDetalleProducto(
+                idProducto = ruta.idProducto,
+                onEditar = { navController.navigate(EditarProducto(ruta.idProducto)) }
+            )
         }
+
         //Destino 3 el formulario
-        composable(Rutas.FORMULARIO_PRODUCTO) {
+        composable<FormularioProducto> {
             PaginaFormularioProducto(
                 onGuardado = { navController.navigateUp() }
             )
         }
         //Destino 4 muestrario
-        composable(Rutas.MUESTRARIO) {
+        composable<Muestrario> {
             PaginaMuestrario()
         }
         //Destino 5 Editar producto
-        composable(
-            route = Rutas.EDITAR_PRODUCTO,
-            arguments = listOf(
-                navArgument("idProducto") {
-                    type = NavType.IntType
-                })
-        ) { entrada ->
-            val id = entrada.arguments?.getInt("idProducto") ?: 0
-            PaginaFormularioProducto(idProducto = id, onGuardado = { navController.navigateUp() })
+        composable<EditarProducto> { entrada ->
+            val ruta = entrada.toRoute<EditarProducto>()
+            PaginaFormularioProducto(
+                idProducto = ruta.idProducto,
+                onGuardado = { navController.navigateUp() }
+            )
         }
+
     }
 }

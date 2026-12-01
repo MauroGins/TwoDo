@@ -14,11 +14,17 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.twodo.ui.components.BarraInferior
 import com.example.twodo.ui.components.BarraSuperior
-import com.example.twodo.ui.navigation.Rutas
+import com.example.twodo.ui.navigation.DetalleProducto
+import com.example.twodo.ui.navigation.EditarProducto
+import com.example.twodo.ui.navigation.FormularioProducto
+import com.example.twodo.ui.navigation.Inicio
+import com.example.twodo.ui.navigation.ListaCompra
+import com.example.twodo.ui.navigation.Muestrario
 import com.example.twodo.ui.navigation.TwoDoNavGraph
 import com.example.twodo.ui.theme.TwoDoTheme
 
@@ -31,14 +37,22 @@ class MainActivity : ComponentActivity() {
             TwoDoTheme {
                 val navController = rememberNavController()
                 val entradaActual by navController.currentBackStackEntryAsState()
-                val rutaActual = entradaActual?.destination?.route
-                val puedeVolver = rutaActual ==Rutas.DETALLE_PRODUCTO || rutaActual == Rutas.FORMULARIO_PRODUCTO || rutaActual == Rutas.EDITAR_PRODUCTO
-                val titulo = when (rutaActual) {
-                    Rutas.EDITAR_PRODUCTO -> stringResource(R.string.titulo_editar_producto)
-                    Rutas.MUESTRARIO -> stringResource(R.string.titulo_muestrario)
-                    Rutas.INICIO -> stringResource(R.string.app_name)
-                    Rutas.DETALLE_PRODUCTO -> stringResource(R.string.titulo_detalle_producto)
-                    Rutas.FORMULARIO_PRODUCTO -> stringResource(R.string.titulo_formulario_producto)
+
+                val destino = entradaActual?.destination
+                val enInicio = destino?.hasRoute<Inicio>() == true
+                val enLista = destino?.hasRoute<ListaCompra>() == true
+                val enDetalle = destino?.hasRoute<DetalleProducto>() == true
+                val enFormulario = destino?.hasRoute<FormularioProducto>() == true
+                val enEditar = destino?.hasRoute<EditarProducto>() == true
+                val enMuestrario = destino?.hasRoute<Muestrario>() == true
+                val puedeVolver = enDetalle || enFormulario || enEditar
+
+                val titulo = when {
+                    enEditar -> stringResource(R.string.titulo_editar_producto)
+                    enMuestrario -> stringResource(R.string.titulo_muestrario)
+                    enInicio -> stringResource(R.string.app_name)
+                    enDetalle -> stringResource(R.string.titulo_detalle_producto)
+                    enFormulario -> stringResource(R.string.titulo_formulario_producto)
                     else -> stringResource(R.string.titulo_lista_compra)
                 }
                 Scaffold(
@@ -51,12 +65,12 @@ class MainActivity : ComponentActivity() {
                         )
                     },
                     bottomBar = {
-                        if (rutaActual == Rutas.INICIO || rutaActual == Rutas.LISTA_COMPRA || rutaActual == Rutas.MUESTRARIO) {
+                        if (enInicio || enLista || enMuestrario) {
                             BarraInferior(
-                                rutaActual = rutaActual,
+                                destino = destino,
                                 onNavegar = { ruta ->
                                     navController.navigate(ruta) {
-                                        popUpTo(Rutas.INICIO)
+                                        popUpTo(Inicio)
                                         launchSingleTop = true
                                     }
                                 }
@@ -64,9 +78,9 @@ class MainActivity : ComponentActivity() {
                         }
                     },
                     floatingActionButton = {
-                        if (rutaActual == Rutas.LISTA_COMPRA) {
+                        if (enLista) {
                             FloatingActionButton(
-                                onClick = { navController.navigate(Rutas.FORMULARIO_PRODUCTO) }
+                                onClick = { navController.navigate(FormularioProducto) }
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Add,

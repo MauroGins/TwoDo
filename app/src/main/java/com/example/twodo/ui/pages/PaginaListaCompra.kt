@@ -21,6 +21,7 @@ import com.example.twodo.ui.viewmodels.ListaCompraViewModel
 @Composable
 fun PaginaListaCompra(
     onProductoPulsado: (Int) -> Unit,
+    onEditarProducto: (Int) ->Unit,
     modifier: Modifier = Modifier,
     viewModel: ListaCompraViewModel = viewModel()
 ) {
@@ -38,7 +39,8 @@ fun PaginaListaCompra(
                 data = producto,
                 onMarcar = { viewModel.onProductoMarcado(producto.id) },
                 onPulsar = { onProductoPulsado(producto.id) },
-                onBorrar = { viewModel.onProductoBorrado(producto.id)}
+                onBorrar = { viewModel.onProductoBorrado(producto.id)},
+                onEditar = {onEditarProducto(producto.id)}
             )
         }
     }
@@ -49,7 +51,7 @@ fun PaginaListaCompra(
 fun PaginaListaCompraPreview() {
     Surface() {
         TwoDoTheme {
-            PaginaListaCompra({})
+            PaginaListaCompra({}, onEditarProducto = {})
         }
     }
 }

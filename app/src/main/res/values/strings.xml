@@ -4,7 +4,7 @@
     <string name="inicio_saludo">Bienvenido a TwoDo</string>
     <string name="inicio_hoy_titulo">HOY</string>
 
-       <!--Compra-->
+    <!--Compra-->
     <string name="inicio_seccion_compra_titulo">Lista de la compra</string>
     <string name="inicio_seccion_compra_sub">3 pendientes</string>
 
@@ -46,7 +46,7 @@
     <string name="muestrario_correo_error">El correo debe contener @</string>
     <string name="titulo_editar_producto">Editar producto</string>
     <string name="detalle_editar">Editar</string>
-    <string name= "formulario_error_cantidad">La cantidad no puede estar vacía</string>
+    <string name="formulario_error_cantidad">La cantidad no puede estar vacía</string>
 
     <!--Navegacion-->
     <string name="nav_inicio">Inicio</string>
@@ -61,6 +61,9 @@
         <item>Bebidas</item>
     </string-array>
 
-
+    <!--MenuDesplegable-->
+    <string name="muestrario_mas_opciones">Más Opciones</string>
+    <string name="muestrario_opcion_editar">Editar</string>
+    <string name="muestrario_opcion_borrar">Borrar</string>
 
 </resources>

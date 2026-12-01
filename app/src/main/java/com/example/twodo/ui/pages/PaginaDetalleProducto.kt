@@ -22,7 +22,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.twodo.R
-import com.example.twodo.ui.navigation.Rutas
 import com.example.twodo.ui.theme.TwoDoTheme
 import com.example.twodo.ui.viewmodels.DetalleProductoViewModel
 

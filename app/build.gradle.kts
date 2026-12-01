@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose) // NUEVO: activa el compilador de Compose
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -64,4 +65,6 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)                  // NUEVO
     debugImplementation(libs.androidx.ui.test.manifest)            // NUEVO
     implementation(libs.androidx.ui.text.google.fonts)             // NUEVO
+    implementation(libs.kotlinx.serialization.json) //NUEVO
+
 }

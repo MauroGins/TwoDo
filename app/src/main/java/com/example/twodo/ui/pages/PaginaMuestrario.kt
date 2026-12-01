@@ -16,8 +16,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -130,6 +135,39 @@ fun PaginaMuestrario(modifier: Modifier = Modifier) {
             },
             modifier = Modifier.fillMaxWidth()
         )
+        //Prueba 5 menú desplegable
+        var menuAbierto by remember { mutableStateOf(false) }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.muestrario_mas_opciones),
+                modifier = Modifier.weight(1f)
+            )
+            Box{
+                IconButton(onClick = {menuAbierto = true}) {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = stringResource(R.string.muestrario_mas_opciones)
+                    )
+                }
+                DropdownMenu(
+                    expanded = menuAbierto,
+                    onDismissRequest = {menuAbierto= false}
+                ) {
+                    DropdownMenuItem(
+                        text= {Text(stringResource(R.string.muestrario_opcion_editar))},
+                        onClick = {menuAbierto = false}
+                    )
+                    DropdownMenuItem(
+                        text = {Text(stringResource(R.string.muestrario_opcion_borrar))},
+                        onClick = {menuAbierto = false}
+                    )
+                }
+            }
+        }
     }
 }
 
